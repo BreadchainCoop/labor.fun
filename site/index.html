@@ -101,6 +101,14 @@
   .orgs { margin: 44px auto 0; max-width: 820px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .orgs span { font-size: 14.5px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: var(--paper-0); border: 1px solid var(--paper-2); }
 
+  section[id] { scroll-margin-top: 84px; }
+
+  /* ---------- Video ---------- */
+  .video-section { padding: 0 0 84px; }
+  .video-frame { max-width: 960px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--paper-2); background: var(--paper-1); box-shadow: 0 30px 80px rgba(27, 32, 26, 0.12); aspect-ratio: 16 / 9; }
+  .video-frame video { display: block; width: 100%; height: 100%; }
+  .video-caption { margin-top: 14px; text-align: center; color: var(--text-faint); font-size: 14px; }
+
   /* ---------- Sections ---------- */
   section { padding: 84px 0; }
   .section-head { max-width: 620px; margin-bottom: 44px; }
@@ -266,6 +274,7 @@
   <div class="wrap nav-inner">
     <a class="logo" href="#"><svg class="mark" aria-hidden="true"><use href="#mh-mark"/></svg>Many Hands</a>
     <div class="nav-links">
+      <a href="#watch">Watch</a>
       <a href="#teammate">How it works</a>
       <a href="#features">Features</a>
       <a href="#rules">Rules</a>
@@ -293,6 +302,18 @@
     </div>
   </div>
 </header>
+
+<section id="watch" class="video-section">
+  <div class="wrap">
+    <div class="video-frame">
+      <video controls preload="metadata" playsinline poster="media/many-hands-explainer-poster.jpg" aria-label="Many Hands explainer video, about two minutes">
+        <source src="media/many-hands-explainer.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="media/many-hands-explainer.mp4">Download it</a> instead.
+      </video>
+    </div>
+    <p class="video-caption">A two-minute tour of Many Hands.</p>
+  </div>
+</section>
 
 <section class="alt">
   <div class="wrap">
