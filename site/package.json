@@ -1,7 +1,0 @@
-{
-  "name": "many-hands-site",
-  "private": true,
-  "type": "module",
-  "description": "Static landing page for manyhands.space plus the /api/waitlist function. Kept separate so Vercel does not install the framework dependencies from the repo root.",
-  "engines": { "node": "22.x" }
-}

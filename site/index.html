@@ -247,18 +247,7 @@
 
   /* ---------- Waitlist ---------- */
   .waitlist { text-align: center; }
-  .waitlist-form { margin: 0 auto; max-width: 480px; display: flex; gap: 10px; }
-  @media (max-width: 480px) { .waitlist-form { flex-direction: column; } }
-  .waitlist-form input {
-    flex: 1; background: var(--paper-0); border: 1.5px solid var(--paper-2); border-radius: 12px;
-    padding: 14px 18px; color: var(--ink); font-size: 16px; font-family: var(--font-body);
-  }
-  .waitlist-form input::placeholder { color: var(--text-faint); }
-  .waitlist-form input:focus { border-color: var(--orange); }
-  .waitlist-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .waitlist-error { margin: 12px auto 0; max-width: 480px; color: #B3261E; font-size: 15px; }
-  .waitlist-form button:disabled { opacity: 0.7; cursor: progress; }
-  .waitlist-confirm { margin: 0 auto; max-width: 480px; background: rgba(40, 107, 99, 0.08); border: 1px solid rgba(40, 107, 99, 0.35); border-radius: 12px; padding: 16px 20px; font-size: 16px; }
+  .waitlist-note { margin: 14px 0 0; color: var(--text-faint); font-size: 15px; }
 
   /* ---------- Footer ---------- */
   footer { border-top: 1px solid var(--paper-2); padding: 34px 0; }
@@ -282,8 +271,8 @@
       <a href="#features">Features</a>
       <a href="#rules">Rules</a>
       <a href="#pricing">Pricing</a>
-      <a href="https://github.com/BreadchainCoop/labor.fun">GitHub</a>
-      <a class="nav-cta" href="#waitlist">Get early access</a>
+      <a href="https://github.com/BreadchainCoop/many-hands">GitHub</a>
+      <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Get early access</a>
     </div>
   </div>
 </nav>
@@ -296,8 +285,8 @@
     <p class="tagline">An AI agent built for democratic organizations.</p>
     <p class="sub">It lives in your group chat, knows what your group has decided, and does routine work under rules your group sets. Any member can ask it for help, in the open or by direct message.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#waitlist">Start a free trial</a>
-      <a class="btn btn-secondary" href="https://github.com/BreadchainCoop/labor.fun">Self-host it</a>
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Start a free trial</a>
+      <a class="btn btn-secondary" href="https://github.com/BreadchainCoop/many-hands">Self-host it</a>
     </div>
     <p class="fineprint">Already in use at Bread Cooperative. Every conversation runs in its own sandbox, and nothing you say trains a model.</p>
     <div class="orgs" aria-label="Organizations it is built for">
@@ -480,30 +469,30 @@
         <h3>Free trial</h3>
         <div class="price">$0</div>
         <ul><li>~$3 of AI credits included</li><li>1 platform</li><li>Community support</li></ul>
-        <a class="btn btn-primary" href="#waitlist">Start a free trial</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Start a free trial</a>
       </div>
       <div class="card plan">
         <h3>Starter</h3>
         <div class="price">$99<small>/mo</small></div>
         <ul><li>1 platform</li><li>Bigger monthly AI budget</li><li>Scheduled tasks and reminders</li><li>Group knowledge base</li></ul>
-        <a class="btn btn-secondary" href="#waitlist">Get Starter</a>
+        <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Get Starter</a>
       </div>
       <div class="card plan featured">
         <span class="badge">most popular</span>
         <h3>Team</h3>
         <div class="price">$299<small>/mo</small></div>
         <ul><li>All platforms</li><li>Everything in Starter</li><li>GitHub and project board integrations</li><li>Priority support</li></ul>
-        <a class="btn btn-primary" href="#waitlist">Get Team</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Get Team</a>
       </div>
       <div class="card plan">
         <h3>Dedicated</h3>
         <div class="price"><span class="from">from</span>$800<small>/mo</small></div>
         <ul><li>Isolated infrastructure</li><li>Custom integrations</li><li>SLA</li></ul>
-        <a class="btn btn-secondary" href="#waitlist">Talk to us</a>
+        <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Talk to us</a>
       </div>
     </div>
     <p class="oss-note">Answers with sources are included on every plan.</p>
-    <p class="oss-note">Prefer to run it yourself? Many Hands is open source under the MIT license. <a href="https://github.com/BreadchainCoop/labor.fun">Self-host it free.</a></p>
+    <p class="oss-note">Prefer to run it yourself? Many Hands is open source under the MIT license. <a href="https://github.com/BreadchainCoop/many-hands">Self-host it free.</a></p>
   </div>
 </section>
 
@@ -541,16 +530,10 @@
     <div class="section-head center">
       <span class="eyebrow">early access</span>
       <h2>Get early access</h2>
-      <p>We're bringing groups on in small batches. Leave your email and we'll reach out to start your free trial.</p>
+      <p>We're bringing groups on in small batches. Tell us a bit about your group and we'll reach out to start your free trial.</p>
     </div>
-    <form class="waitlist-form" id="waitlist-form">
-      <label for="waitlist-email" style="position:absolute;left:-9999px">Email</label>
-      <input type="email" id="waitlist-email" name="email" placeholder="you@yourgroup.org" required autocomplete="email" maxlength="254">
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button class="btn btn-primary" type="submit">Join the waitlist</button>
-    </form>
-    <p class="waitlist-error" id="waitlist-error" role="alert" hidden></p>
-    <div class="waitlist-confirm" id="waitlist-confirm" role="status" hidden>You're on the list. We'll be in touch.</div>
+    <a class="btn btn-primary waitlist-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSec4XfB9UjIFt-PWW27V9-M7HdZdM0Z12GNAP9fACKoh0MX-w/viewform" target="_blank" rel="noopener">Sign up for early access</a>
+    <p class="waitlist-note">Opens a short Google Form, about two minutes.</p>
   </div>
 </section>
 
@@ -558,7 +541,7 @@
   <div class="wrap footer-inner">
     <span>Many Hands is a Bread Cooperative project. Open source under the MIT license.</span>
     <div class="footer-links">
-      <a href="https://github.com/BreadchainCoop/labor.fun">GitHub</a>
+      <a href="https://github.com/BreadchainCoop/many-hands">GitHub</a>
       <a href="#rules">Rules</a>
       <a href="#pricing">Pricing</a>
       <a href="#waitlist">Waitlist</a>
@@ -566,42 +549,6 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var form = document.getElementById("waitlist-form");
-    var errorBox = document.getElementById("waitlist-error");
-    var button = form.querySelector("button[type=submit]");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      errorBox.hidden = true;
-      button.disabled = true;
-      button.textContent = "Joining\u2026";
-      fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.email.value, website: form.website.value })
-      })
-        .then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (data) {
-            if (!r.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again in a minute.");
-          });
-        })
-        .then(function () {
-          form.hidden = true;
-          form.style.display = "none";
-          document.getElementById("waitlist-confirm").hidden = false;
-        })
-        .catch(function (err) {
-          errorBox.textContent = err && err.message && err.message !== "Failed to fetch"
-            ? err.message
-            : "Something went wrong. Please try again in a minute.";
-          errorBox.hidden = false;
-          button.disabled = false;
-          button.textContent = "Join the waitlist";
-        });
-    });
-  })();
-</script>
 
 </body>
 </html>
