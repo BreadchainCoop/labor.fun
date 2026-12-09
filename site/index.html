@@ -255,6 +255,9 @@
   }
   .waitlist-form input::placeholder { color: var(--text-faint); }
   .waitlist-form input:focus { border-color: var(--orange); }
+  .waitlist-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .waitlist-error { margin: 12px auto 0; max-width: 480px; color: #B3261E; font-size: 15px; }
+  .waitlist-form button:disabled { opacity: 0.7; cursor: progress; }
   .waitlist-confirm { margin: 0 auto; max-width: 480px; background: rgba(40, 107, 99, 0.08); border: 1px solid rgba(40, 107, 99, 0.35); border-radius: 12px; padding: 16px 20px; font-size: 16px; }
 
   /* ---------- Footer ---------- */
@@ -542,10 +545,12 @@
     </div>
     <form class="waitlist-form" id="waitlist-form">
       <label for="waitlist-email" style="position:absolute;left:-9999px">Email</label>
-      <input type="email" id="waitlist-email" placeholder="you@yourgroup.org" required autocomplete="email">
+      <input type="email" id="waitlist-email" name="email" placeholder="you@yourgroup.org" required autocomplete="email" maxlength="254">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <button class="btn btn-primary" type="submit">Join the waitlist</button>
     </form>
-    <div class="waitlist-confirm" id="waitlist-confirm" hidden>You're on the list. We'll be in touch.</div>
+    <p class="waitlist-error" id="waitlist-error" role="alert" hidden></p>
+    <div class="waitlist-confirm" id="waitlist-confirm" role="status" hidden>You're on the list. We'll be in touch.</div>
   </div>
 </section>
 
@@ -562,15 +567,40 @@
 </footer>
 
 <script>
-  // TODO: wire this up to a real form backend (e.g. POST to a waitlist API).
-  document.getElementById("waitlist-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("waitlist-email").value;
-    console.log("[many-hands] waitlist signup (placeholder, not sent anywhere):", email);
-    this.hidden = true;
-    this.style.display = "none";
-    document.getElementById("waitlist-confirm").hidden = false;
-  });
+  (function () {
+    var form = document.getElementById("waitlist-form");
+    var errorBox = document.getElementById("waitlist-error");
+    var button = form.querySelector("button[type=submit]");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
+      button.disabled = true;
+      button.textContent = "Joining\u2026";
+      fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: form.email.value, website: form.website.value })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            if (!r.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again in a minute.");
+          });
+        })
+        .then(function () {
+          form.hidden = true;
+          form.style.display = "none";
+          document.getElementById("waitlist-confirm").hidden = false;
+        })
+        .catch(function (err) {
+          errorBox.textContent = err && err.message && err.message !== "Failed to fetch"
+            ? err.message
+            : "Something went wrong. Please try again in a minute.";
+          errorBox.hidden = false;
+          button.disabled = false;
+          button.textContent = "Join the waitlist";
+        });
+    });
+  })();
 </script>
 
 </body>
