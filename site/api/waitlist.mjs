@@ -3,13 +3,15 @@
 // The landing page posts { email, website } here. `website` is a hidden
 // honeypot field: real visitors leave it empty, form-filling bots do not.
 //
-// Each sign-up is forwarded to a chat webhook so the team sees it where it
-// already works. Set WAITLIST_WEBHOOK_URL in the Vercel project's environment
-// variables to a Discord or Slack incoming-webhook URL; the format is picked
-// from the URL. Without it, sign-ups are only written to the function logs.
+// Sign-ups are stored in a Redis hash named "waitlist" (email -> first sign-up
+// time) through the Upstash REST API, so no npm packages are needed. Connect an
+// Upstash Redis database to the Vercel project (Storage tab); it sets
+// KV_REST_API_URL and KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL / _TOKEN).
+// Browse the stored emails in the Upstash console's Data Browser.
 
 const MAX_BODY_BYTES = 2048;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+const HASH_KEY = 'waitlist';
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -30,14 +32,19 @@ async function readBody(req) {
   return JSON.parse(raw || '{}');
 }
 
-export function webhookPayload(url, email, when) {
-  const line = `New Many Hands waitlist sign-up: ${email} (${when})`;
-  if (/hooks\.slack\.com/.test(url)) {
-    // Escape Slack's control characters so the address shows as plain text.
-    return { text: line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') };
-  }
-  // Discord (default). Never let a submitted value ping anyone.
-  return { content: line, allowed_mentions: { parse: [] } };
+// Store the email once; a repeat sign-up keeps the original time.
+export async function storeSignup(email, when, env = process.env) {
+  const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+  const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) throw new Error('storage not configured (KV_REST_API_URL / KV_REST_API_TOKEN missing)');
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(['HSETNX', HASH_KEY, email, when]),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || data.error) throw new Error(`storage responded ${r.status}${data.error ? `: ${data.error}` : ''}`);
+  return data.result === 1; // true = new sign-up, false = already on the list
 }
 
 export default async function handler(req, res) {
@@ -62,24 +69,14 @@ export default async function handler(req, res) {
   }
 
   const when = new Date().toISOString();
-  const url = process.env.WAITLIST_WEBHOOK_URL;
-  if (!url) {
-    console.warn(`[waitlist] WAITLIST_WEBHOOK_URL not set; sign-up only logged: ${email} at ${when}`);
-    return send(res, 200, { ok: true });
-  }
-
   try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(webhookPayload(url, email, when)),
-    });
-    if (!r.ok) throw new Error(`webhook responded ${r.status}`);
+    const isNew = await storeSignup(email, when);
+    console.log(`[waitlist] ${isNew ? 'new sign-up stored' : 'repeat sign-up'} at ${when}`);
   } catch (err) {
-    console.error(`[waitlist] could not forward sign-up ${email} at ${when}: ${err.message}`);
-    return send(res, 502, { ok: false, error: 'Something went wrong. Please try again in a minute.' });
+    // Log the address so a sign-up lost to an outage can still be recovered.
+    console.error(`[waitlist] could not store sign-up ${email} at ${when}: ${err.message}`);
+    return send(res, 503, { ok: false, error: 'Something went wrong. Please try again in a minute.' });
   }
 
-  console.log(`[waitlist] sign-up forwarded at ${when}`);
   return send(res, 200, { ok: true });
 }
